@@ -1,87 +1,129 @@
-# Quickstart: Demo JavaScript Node.js Reference Project
-We maintain a reference JavaScript Node.js project to show how to build an Express.js app on CircleCI with version: 2.1 configuration:
-[Demo JavaScript Node Project on GitHub](https://github.com/CircleCI-Public/circleci-demo-javascript-react-app)
-[Demo JavaScript Node Project building on CircleCI](https://app.circleci.com/pipelines/github/CircleCI-Public/circleci-demo-javascript-react-app)
+# 🚀 BabyHippoGram
+A Modern React Application with Production-Ready CI/CD using CircleCI
 
-In the project you will find a CircleCI configuration file .circleci/config.yml. This file shows best practice for using version 2.1 config with Node projects.
-Build the Demo JavaScript Node Project Yourself
-A good way to start using CircleCI is to build a project yourself. Here’s how to build the demo project with your own account:
-Fork the project on GitHub to your own account.
-Go to the Add Projects page in the CircleCI application and click the Set Up Project button next to the project you just forked.
-To make changes you can edit the .circleci/config.yml file and make a commit. When you push a commit to GitHub, CircleCI will build and test the project.
+# 📌 Overview
 
-# Sample Configuration
-Below is the .circleci/config.yml file in the demo project.
+BabyHippoGram is a modern, responsive web application built with React and engineered with a production-grade CI/CD pipeline using CircleCI.
 
-```
-version: 2.1
-orbs:
-  node: circleci/node@4.7.0
-  heroku: circleci/heroku@1.2.6
+This project demonstrates how frontend development and DevOps practices come together to deliver reliable, scalable, and automated software.
 
-jobs:
-  build_and_test:
-    docker:
-      - image: cimg/node:17.2.0
-    steps:
-      - checkout
-      - node/install-packages:
-          pkg-manager: yarn
-      - run:
-          command: yarn test
-          name: Run tests
-      - run:
-          command: yarn build
-          name: Build app
-      - persist_to_workspace:
-          root: ~/project
-          paths:
-            - .
-  deploy: # this can be any name you choose
-    docker:
-      - image: cimg/node:17.2.0
-    steps:
-      - attach_workspace:
-          at: ~/project
-      - heroku/deploy-via-git:
-          force: true # force push when pushing to the heroku remote, see: https://devcenter.heroku.com/articles/git
+Rather than being a basic React demo, this repository focuses on clean architecture, automated workflows, and industry-standard tooling commonly used in professional software teams.
 
-workflows:
-  on_commit:
-    jobs:
-      - build_and_test
-      - deploy:
-          requires:
-            - build_and_test # only deploy if the build_and_test job has completed
-          filters:
-            branches:
-              only: master # only deploy when on main/master
-  nightly:
-    triggers:
-      - schedule:
-          cron: "0 0 * * *"       
-          filters:
-            branches:
-              only:
-                - master
-                - docs-node-js-language-guide
-    jobs:
-      - build_and_test
-      - deploy:
-          requires:
-            - build_and_test # only deploy if the build_and_test job has completed
-          filters:
-            branches:
-              only: master # only deploy when on main/master
-```
+# 🎯 Key Objectives
 
-# Config Walkthrough
-By using the  [Node orb](https://circleci.com/orbs/registry/orb/circleci/node#jobs-test), it sets an executor from CircleCI's highly cached convenience images built for CI and allows you to set the version of NodeJS to use. Any available tag from this list can be used: https://hub.docker.com/r/cimg/node/tags.
- 
-The Node Orb test command will test your code with a one-line command, with optional parameters.
+Build a scalable React application using modern JavaScript practices
 
-Matrix jobs are a simple way to test your Node app on various node environments. For a more in depth example of how the Node orb utilizes matrix jobs, see our blog on [matrix jobs](https://circleci.com/blog/circleci-matrix-jobs/). See [documentation on pipeline parameters](https://circleci.com/docs/2.0/pipeline-variables/#pipeline-parameters-in-configuration) to learn how to set a node version via Pipeline parameters.
+Implement automated testing and build pipelines
 
-Success! You just set up a Node.js app to build on CircleCI with version: 2.1 configuration. Check out our project’s Job page to see how this looks when building on CircleCI.
+Integrate Continuous Integration using CircleCI
+
+Follow clean code and project structuring principles
+
+Simulate real-world frontend engineering workflows
+
+# 🛠️ Tech Stack
+
+Frontend
+
+React – Component-based UI development
+
+JavaScript (ES6+) – Modern syntax and best practices
+
+HTML5 & CSS3 – Responsive and accessible design
 
 
+DevOps & Tooling
+
+CircleCI – Continuous Integration & automation
+
+Node.js & npm – Dependency management and scripts
+
+Git & GitHub – Version control and collaboration
+
+# ⚙️ CI/CD Pipeline (CircleCI)
+
+This project includes a fully configured CircleCI pipeline that:
+
+Installs dependencies automatically
+
+Runs tests on every commit
+
+Builds the application to ensure stability
+
+Follows CI best practices using CircleCI Orbs
+
+This ensures that every code change is verified before moving forward — a core requirement in professional environments.
+
+# 📂 Project Structure
+
+circleci-demo-javascript-react-app/
+│
+├── .circleci/            # CircleCI configuration
+│   └── config.yml
+│
+├── public/               # Static assets
+│   └── BabyHippoGram.png
+│
+├── src/                  # Application source code
+│   ├── components/       # Reusable UI components
+│   ├── App.js
+│   └── index.js
+│
+├── package.json          # Dependencies & scripts
+├── README.md             # Project documentation
+└── .gitignore
+
+# 🚀 Getting Started
+Prerequisites
+
+Node.js (v16 or later recommended)
+
+npm or yarn
+
+# Installation
+
+git clone https://github.com/your-username/babyhippogram.git
+cd babyhippogram
+npm install
+
+Run Locally : npm start
+
+The app will be available at: http://localhost:3000
+
+# 🧪 Testing
+
+To run tests locally:
+
+npm test
+
+Tests are also executed automatically via CircleCI on every push.
+
+# 🌟 Why This Project Matters
+
+This project reflects:
+
+Real-world React development
+
+CI/CD knowledge expected from software engineers
+
+Clean, maintainable code structure
+
+Understanding of DevOps-first engineering culture
+
+It is designed to be resume-ready, interview-discussable, and portfolio-worthy.
+
+# 👨‍💻 Author
+
+Mayank Kumar
+Final-year Computer Science Engineering student
+Passionate about Frontend Development, DevOps, and Scalable Systems
+
+GitHub: https://github.com/Mayank00099
+
+LinkedIn: https://linkedin.com/in/mayank-kumar-029631198
+
+# 📄 License
+
+This project is open-source and available under the MIT License.
+
+# ⭐ If you like this project, consider giving it a star!
